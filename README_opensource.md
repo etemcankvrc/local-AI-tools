@@ -4,6 +4,8 @@
 languages on your own PC using local [Ollama](https://ollama.com) models. No API keys, no cloud,
 no character limits.
 
+<p align="center"><img src="docs/demo.gif" alt="AI Local Translator Free Edition demo: translating two SRT files with a local Ollama model" width="720"></p>
+
 > This is the **Free Edition** source code: **SRT subtitle translation**. Video / audio
 > translation, live web-page translation and manga / webtoon OCR are part of the PRO edition and
 > are **not** included here.

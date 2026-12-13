@@ -2,6 +2,8 @@
 
 **AI Local Translator** is a high-speed, privacy-focused translation suite powered by local **Ollama** models. Translate multiple `.srt` subtitle files simultaneously with context-locking and zero line-skipping.
 
+<p align="center"><img src="docs/demo.gif" alt="AI Local Translator Free Edition demo: translating two SRT files with a local Ollama model" width="720"></p>
+
 ---
 
 ## 📥 Download (Free Edition)
