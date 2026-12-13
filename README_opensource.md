@@ -1,32 +1,32 @@
-# AI Local Translator — SRT & Video Subtitle Translator (Open Source)
+# AI Local Translator — Free Edition (Open Source)
 
 **100% local, offline AI subtitle translator.** Translate `.srt` subtitle files between dozens of
-languages, and auto-generate subtitles from video/audio — all on your own PC using local
-[Ollama](https://ollama.com) models and Whisper. No API keys, no cloud, no character limits.
+languages on your own PC using local [Ollama](https://ollama.com) models. No API keys, no cloud,
+no character limits.
 
-> This is the **open-source edition** and focuses on **SRT translation** and **video-to-SRT**
-> (transcribe + translate). Live web-page translation and manga/webtoon OCR are part of the
-> separate PRO edition and are **not** included here.
+> This is the **Free Edition** source code: **SRT subtitle translation**. Video / audio
+> translation, live web-page translation and manga / webtoon OCR are part of the PRO edition and
+> are **not** included here.
 
 ## ✨ Features
 
-- **Batch SRT translation** — translate many `.srt` files at once, with context-locking and
-  zero line-skipping, using any local Ollama text model (Qwen2.5, Gemma, Llama, Phi-4, …).
-- **Video / audio → subtitles** — transcribe local files or URLs with
-  [faster-whisper](https://github.com/SYSTRAN/faster-whisper), then translate → dual SRT
-  (original + translation).
-- **Built-in model downloader** — pull and manage Ollama models from inside the app.
-- **Runs offline & private** — after the model is downloaded, everything stays on your machine.
-- **GPU (NVIDIA CUDA) or CPU** for Whisper speech-to-text.
+- **Batch SRT translation** — queue many `.srt` files and translate them in one go, with
+  context-locking and zero line-skipping.
+- **Any local Ollama text model** — Qwen2.5, Qwen3, Gemma, TranslateGemma, Llama, Phi-4, Mistral…
+- **Keeps your subtitles intact** — timestamps, `{\an8}` positions, italics and two-speaker
+  dialogue lines are preserved.
+- **Smart encoding detection** — UTF-8, UTF-16, Turkish (cp1254), Cyrillic and more.
+- **Built-in model downloader** — download and delete Ollama models from inside the app, with
+  size and license info.
+- **Remembers your settings** — the interface opens in the language you last used.
 - **Multi-language UI** — English, Türkçe, 日本語.
+- **Runs offline & private** — after a model is downloaded, everything stays on your machine.
 
 ## 📦 Requirements
 
-- **Python 3.9+** (tested on 3.11)
+- **Python 3.9+** with Tkinter (included in the standard Windows installer)
 - **[Ollama](https://ollama.com)** — runs the local translation models
-- **[FFmpeg](https://ffmpeg.org)** — on your PATH (decodes audio/video)
 - Python packages: `pip install -r requirements.txt`
-- *(Optional)* **[Deno](https://deno.com)** — only for some YouTube downloads via yt-dlp
 
 ## 🚀 Install & Run
 
@@ -38,16 +38,16 @@ ollama pull qwen2.5:7b
 pip install -r requirements.txt
 
 # 3) Run
-python srt_video_translator.py
+python srt_translator.py
 ```
 
-Then pick a model in the app, add your `.srt` files (or a video/URL), choose source/target
-languages, and start. Translated subtitles are written next to your input files.
+Pick a model, add your `.srt` files, choose an output folder and the source/target languages,
+then start the queue.
 
 ## 🧠 Recommended models
 
-Any Ollama text model works. Good starting points:
 - `qwen2.5:7b` — balanced & fast
+- `translategemma:4b` — translation specialist, light on VRAM
 - `gemma2:9b` — natural phrasing for Western languages
 - `qwen2.5:14b` — higher quality for long context / anime
 
@@ -55,28 +55,26 @@ Any Ollama text model works. Good starting points:
 
 Licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
 
-Third-party components (Ollama models, FFmpeg, Whisper, yt-dlp, etc.) are downloaded separately
-and remain subject to their own licenses.
+AI models are downloaded separately through Ollama and remain subject to their own licenses.
 
 ---
 
 ## 🇹🇷 Türkçe
 
-**%100 yerel, çevrimdışı yapay zekâ altyazı çevirmeni.** `.srt` altyazı dosyalarını onlarca dil
-arasında çevirin, video/ses dosyalarından otomatik altyazı üretin — hepsi kendi bilgisayarınızda,
-yerel [Ollama](https://ollama.com) modelleri ve Whisper ile. API anahtarı yok, bulut yok, karakter
-sınırı yok.
+**%100 yerel, çevrimdışı yapay zekâ altyazı çevirmeni.** `.srt` altyazı dosyalarını kendi
+bilgisayarınızda, yerel [Ollama](https://ollama.com) modelleriyle onlarca dil arasında çevirin.
+API anahtarı yok, bulut yok, karakter sınırı yok.
 
-> Bu **açık kaynak sürüm**dür; **SRT çevirisi** ve **video→SRT** (transkripsiyon + çeviri)
-> özelliklerine odaklanır. Canlı web sayfası çevirisi ve manga/webtoon OCR ayrı PRO sürümün
-> parçasıdır ve burada **yer almaz**.
+> Bu, **Ücretsiz Sürüm**ün kaynak kodudur: **SRT altyazı çevirisi**. Video/ses çevirisi, canlı web
+> çevirisi ve manga/webtoon OCR PRO sürümün parçasıdır ve burada **yer almaz**.
 
-**Özellikler:** Toplu SRT çevirisi (bağlam korumalı, satır atlamasız); video/ses → çift SRT
-(faster-whisper ile); uygulama içi model indirici; çevrimdışı ve gizli çalışma; GPU (CUDA) veya
-CPU; çok dilli arayüz (TR/EN/JP).
+**Özellikler:** Toplu SRT çevirisi (bağlam korumalı, satır atlamasız); tüm yerel Ollama metin
+modelleri; zaman kodu, konum, italik ve diyalog satırlarını korur; akıllı karakter kodlaması
+tanıma (Türkçe cp1254 dahil); uygulama içi model indirici; son kullanılan arayüz dilini hatırlar;
+çok dilli arayüz (TR/EN/JP); çevrimdışı ve gizli çalışma.
 
-**Gereksinimler:** Python 3.9+, Ollama, FFmpeg (PATH'te), `pip install -r requirements.txt`.
+**Gereksinimler:** Python 3.9+ (Tkinter ile), Ollama, `pip install -r requirements.txt`.
 
-**Çalıştırma:** `python srt_video_translator.py`
+**Çalıştırma:** `python srt_translator.py`
 
 **Lisans:** Apache-2.0.
